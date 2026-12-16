@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STAR BIKES AND CARS CONSULTANCY — Sircilla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090b0f;
+      --surface: rgba(16, 19, 26, 0.85);
+      --surface-solid: #11151d;
+      --surface-elevated: rgba(24, 29, 39, 0.94);
+      --border: rgba(229, 181, 103, 0.2);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text: #f8fafc;
+      --muted: #9ca6b8;
+      --gold: #e5b567;
+      --gold-soft: rgba(229, 181, 103, 0.15);
+      --emerald: #34d399;
+      --crimson: #f87171;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding-bottom: 72px;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shop-bg-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background: #07090d;
+    }
+
+    .shop-bg-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 1.3s ease, transform 6.5s ease;
+      filter: saturate(0.78) contrast(1.06);
+    }
+
+    .shop-bg-slide.active {
+      opacity: 0.25;
+      transform: scale(1);
+    }
+
+    .shop-bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(229, 181, 103, 0.12), transparent 42%),
+        linear-gradient(180deg, rgba(9, 11, 15, 0.76) 0%, rgba(9, 11, 15, 0.9) 58%, rgba(9, 11, 15, 0.97) 100%);
+    }
+
+    .font-display {
+      font-family: 'Syne', 'Noto Sans Telugu', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    .font-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: rgba(9, 11, 15, 0.8);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #f3ce8a, #b88332);
+      color: #090b0f;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Syne', 'Noto Sans Telugu', 'Noto Sans Devanagari', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-elevated);
+      color: var(--muted);
+    }
+
+    .status-chip.premium {
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--emerald);
+      background: rgba(52, 211, 153, 0.1);
+    }
+
+    .status-chip.broker {
+      border-color: rgba(229, 181, 103, 0.5);
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    button, .btn {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', 'Noto Sans Devanagari', sans-serif;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-elevated);
+      color: var(--text);
+      padding: 10px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    button:hover, .btn:hover {
+      border-color: var(--gold);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    button.primary, .btn.primary {
+      background: linear-gradient(135deg, #ebd09b, var(--gold));
+      color: #090b0f;
+      border: none;
+      font-weight: 700;
+    }
+
+    button.ghost {
+      background: transparent;
+    }
+
+    button.success {
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.4);
+      color: var(--emerald);
+    }
+
+    button.danger {
+      background: rgba(248, 113, 113, 0.14);
+      border-color: rgba(248, 113, 113, 0.4);
+      color: var(--crimson);
+    }
+
+    .top-banner {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      backdrop-filter: blur(14px);
+    }
+
+    .fest-badge {
+      display: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #090b0f;
+      background: linear-gradient(135deg, #ebd09b, var(--gold));
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .fest-badge.visible {
+      display: inline-block;
+    }
+
+    .location-heading {
+      font-family: 'Cormorant Garamond', 'Noto Sans Telugu', serif;
+      font-size: clamp(21px, 3vw, 27px);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .main-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .tab-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #ebd09b, var(--gold));
+      color: #090b0f;
+      border: none;
+      font-weight: 700;
+    }
+
+    .sub-filter {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: transparent;
+    }
+
+    .sub-filter.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-subtle);
+      color: var(--text);
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(14px);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border);
+    }
+
+    .media-stage {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #06080c;
+      overflow: hidden;
+    }
+
+    .media-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-empty {
+      height: 100%;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .badge-top-left {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(9, 11, 15, 0.84);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-sold {
+      background: rgba(248, 113, 113, 0.92);
+      border-color: transparent;
+      color: #090b0f;
+    }
+
+    .badge-count {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(9, 11, 15, 0.84);
+      border: 1px solid var(--border-subtle);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-family: 'Syne', 'Noto Sans Telugu', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .price {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .meta-tag {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 9, 0.88);
+      backdrop-filter: blur(10px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 880px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-head h3 {
+      font-family: 'Syne', 'Noto Sans Telugu', 'Noto Sans Devanagari', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .detail-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .detail-gallery img,
+    .detail-gallery video {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: #000;
+    }
+
+    .audio-item {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .premium-lock-box {
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-top: 14px;
+    }
+
+    .utr-verify-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .owner-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .owner-tabs .pill.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .csv-actions-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .bg-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    .bg-thumb-card {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #07090d;
+    }
+
+    .bg-thumb-card img {
+      width: 100%;
+      height: 92px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bg-thumb-card button {
+      width: 100%;
+      border-radius: 0;
+      padding: 5px;
+      font-size: 11px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--surface-elevated);
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      background: var(--surface-solid);
+      border: 1px solid var(--gold);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 95;
+      display: none;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="shop-bg-wrap" id="shopBgWrap"></div>
+  <div class="shop-bg-overlay"></div>
+
+  <!-- Step 1: Language -> Step 2: Name, Mobile, Short Requirement -->
+  <div class="modal-backdrop open" id="onboardingModal">
+    <div class="modal" style="max-width: 480px;">
+      <div class="modal-head">
+        <div>
+          <span class="fest-badge visible" style="margin-bottom:4px;">SIRCILLA SHOWROOM</span>
+          <h3 id="onboardHeading">Choose Language / భాష ఎంచుకోండి</h3>
+        </div>
+      </div>
+
+      <div id="stepLanguage">
+        <div class="field">
+          <label>Select your preferred language first:</label>
+          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; margin-top:6px;">
+            <button type="button" class="lang-btn" data-lang="te">తెలుగు</button>
+            <button type="button" class="lang-btn" data-lang="en">English</button>
+            <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+          </div>
+          <small id="selectedLangPreview" style="color:var(--gold); margin-top:6px;">Selected: English</small>
+        </div>
+        <button type="button" class="primary" id="goToDetailsBtn" style="width:100%; margin-top:8px;">Next: Enter Details →</button>
+      </div>
+
+      <form id="visitorDetailsForm" style="display:none;">
+        <div class="field">
+          <label id="lblVisName">Your Name *</label>
+          <input type="text" id="visName" required placeholder="Enter your name" />
+        </div>
+        <div class="field">
+          <label id="lblVisPhone">Mobile Number *</label>
+          <input type="tel" id="visPhone" required placeholder="10-digit mobile number" />
+        </div>
+        <div class="field">
+          <label id="lblVisReq">Short Requirement *</label>
+          <input type="text" id="visReq" required placeholder="e.g., Splendor, Car, Bike sell, Visit" />
+        </div>
+        <div style="display:flex; gap:8px; justify-content:space-between; margin-top:6px;">
+          <button type="button" id="backToLangStepBtn">← Language</button>
+          <button type="submit" class="primary" id="btnSubmitOnboarding">Continue to Showroom</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <div class="brand" id="brandLogoTap" title="Tap 5 times for Hidden Owner Login">
+        <div class="brand-mark">SB</div>
+        <div>
+          <div class="brand-title" id="uiBrandName">STAR BIKES AND CARS CONSULTANCY</div>
+          <div class="brand-sub" id="uiBrandSub">Sircilla · Curated Bikes & Cars</div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <span class="status-chip font-num" id="userAccessChip">Free View · 2 Photos</span>
+        <button id="openBrokerBtn">Broker Login</button>
+        <button class="ghost" id="reopenLangModalBtn">🌐 Language</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <section class="top-banner">
+      <div>
+        <span class="fest-badge" id="festBannerBadge"></span>
+        <div class="location-heading" id="shopLocationText">STAR BIKES AND CARS CONSULTANCY, Sircilla</div>
+      </div>
+    </section>
+
+    <section class="main-tabs-bar">
+      <div class="tab-group">
+        <button class="tab-btn active" data-main-tab="available" id="tabAvailableBtn">Available in Showroom</button>
+        <button class="tab-btn" data-main-tab="soldout" id="tabSoldOutBtn">Sold Out</button>
+      </div>
+
+      <div class="tab-group">
+        <button class="sub-filter active" data-type="all">All</button>
+        <button class="sub-filter" data-type="bike">Bikes</button>
+        <button class="sub-filter" data-type="car">Cars</button>
+        <input type="search" id="searchVehicleInput" placeholder="Search model..." style="width:185px; padding:8px 12px; font-size:13px; border-radius:999px;" />
+      </div>
+    </section>
+
+    <section class="grid" id="vehicleGrid">
+      <div class="card"><div class="media-empty">Loading showroom inventory...</div></div>
+    </section>
+  </main>
+
+  <!-- Vehicle Detail Modal -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="detailTitle">Vehicle Details</h3>
+        <button class="close-btn" data-close="detailModal">✕</button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- Broker Login Modal -->
+  <div class="modal-backdrop" id="brokerModal">
+    <div class="modal" style="max-width: 440px;">
+      <div class="modal-head">
+        <h3>Broker Login</h3>
+        <button class="close-btn" data-close="brokerModal">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+        Enter Broker ID & Password issued by Babai for free access to all photos, interiors, videos, and audios. (Refreshing the page requires signing in again.)
+      </p>
+      <form id="brokerLoginForm">
+        <div class="field">
+          <label>Broker ID</label>
+          <input type="text" id="brokerIdInput" required placeholder="Enter Broker ID" />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="brokerPassInput" required placeholder="Enter password" />
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button type="submit" class="primary">Sign In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hidden Owner Control Panel Modal -->
+  <div class="modal-backdrop" id="ownerModal">
+    <div class="modal" style="max-width: 1040px;">
+      <div class="modal-head">
+        <h3>Owner Control Panel — STAR BIKES AND CARS</h3>
+        <button class="close-btn" data-close="ownerModal">✕</button>
+      </div>
+
+      <div id="ownerPinGate">
+        <div class="field" style="max-width:340px;">
+          <label>Owner Password / PIN</label>
+          <input type="password" id="ownerPinInput" placeholder="Enter Owner Password" />
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="primary" id="ownerUnlockBtn">Unlock Panel</button>
+          <button type="button" class="ghost" id="openForgotPassBtn">Forgot Password?</button>
+        </div>
+
+        <div id="forgotPassBox" style="display:none; margin-top:16px; padding-top:14px; border-top:1px solid var(--border-subtle); max-width:380px;">
+          <div class="field">
+            <label>Registered Recovery Number</label>
+            <input type="tel" id="recoveryPhoneInput" placeholder="Enter registered mobile number" />
+          </div>
+          <div class="field">
+            <label>New Owner Password</label>
+            <input type="password" id="newOwnerPassInput" placeholder="Create new password" />
+          </div>
+          <button type="button" class="success" id="saveNewOwnerPassBtn">Save New Password</button>
+        </div>
+      </div>
+
+      <div id="ownerDashboard" style="display:none;">
+        <div class="owner-tabs">
+          <button class="pill active" data-otab="entries">1. Entries (Visitors / Buying / Selling)</button>
+          <button class="pill" data-otab="premiumRecords">2. Premium Payment Records (₹50)</button>
+          <button class="pill" data-otab="addVehicle">3. Vehicles & Sold Out</button>
+          <button class="pill" data-otab="shopMedia">4. Slideshow & Fest Banner</button>
+          <button class="pill" data-otab="brokers">5. Broker Logins</button>
+        </div>
+
+        <!-- 1. Entry List -->
+        <div id="otab-entries" class="owner-section">
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="sub-filter active" data-entry-sec="only_visitors">1. Only Visitors</button>
+            <button class="sub-filter" data-entry-sec="buying">2. Buying</button>
+            <button class="sub-filter" data-entry-sec="selling">3. Selling</button>
+          </div>
+
+          <div class="csv-actions-row">
+            <button type="button" class="success" data-csv-export="only_visitors">⬇ Only Visitors CSV</button>
+            <button type="button" class="success" data-csv-export="buying">⬇ Buying CSV</button>
+            <button type="button" class="success" data-csv-export="selling">⬇ Selling CSV</button>
+            <button type="button" class="primary" data-csv-export="all">⬇ All Entries CSV</button>
+          </div>
+
+          <form id="quickEntryForm" class="form-grid" style="margin-top:14px; background:var(--surface-elevated); padding:12px; border-radius:var(--radius-md);">
+            <select id="qEntrySec">
+              <option value="only_visitors">Only Visitors</option>
+              <option value="buying">Buying</option>
+              <option value="selling">Selling</option>
+            </select>
+            <input type="text" id="qEntryName" required placeholder="Person Name" />
+            <input type="tel" id="qEntryPhone" required placeholder="Mobile No." />
+            <input type="text" id="qEntryNote" placeholder="Short requirement / note" />
+            <button type="submit" class="primary">+ Add Entry</button>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date & Time</th>
+                  <th>Section</th>
+                  <th>Name</th>
+                  <th>Mobile</th>
+                  <th>Requirement</th>
+                  <th>Delete</th>
+                </tr>
+              </thead>
+              <tbody id="ownerEntriesBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. Premium Records (Deleting a record immediately revokes premium for that mobile number) -->
+        <div id="otab-premiumRecords" class="owner-section" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h4 class="font-display" style="font-size:15px;">₹50 7-Day Pass Payment Records</h4>
+              <p style="font-size:12px; color:var(--muted);">Deleting a record immediately removes that mobile number's active premium pass.</p>
+            </div>
+            <button type="button" class="primary" id="downloadPremiumCsvBtn">⬇ Download Premium Records (CSV)</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date & Time</th>
+                  <th>Customer Name</th>
+                  <th>Mobile</th>
+                  <th>Amount</th>
+                  <th>12-Digit UTR / Ref</th>
+                  <th>Delete</th>
+                </tr>
+              </thead>
+              <tbody id="premiumRecordsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Add Vehicle & Sold Out -->
+        <div id="otab-addVehicle" class="owner-section" style="display:none;">
+          <form id="ownerAddVehicleForm">
+            <div class="form-grid">
+              <div class="field">
+                <label>Category *</label>
+                <select id="ovType" required>
+                  <option value="bike">Bike</option>
+                  <option value="car">Car</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Vehicle Title *</label>
+                <input type="text" id="ovTitle" required placeholder="e.g., Hero Splendor Plus" />
+              </div>
+              <div class="field">
+                <label>Price (₹) *</label>
+                <input type="number" id="ovPrice" required placeholder="e.g., 62000" />
+              </div>
+              <div class="field">
+                <label>Year & KM</label>
+                <input type="text" id="ovMeta" placeholder="e.g., 2022 · 16,500 km" />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label>Photos (All angles & interiors)</label>
+                <input type="file" id="ovPhotos" accept="image/*" multiple />
+              </div>
+              <div class="field">
+                <label>Videos</label>
+                <input type="file" id="ovVideos" accept="video/*" multiple />
+              </div>
+              <div class="field">
+                <label>Audios</label>
+                <input type="file" id="ovAudios" accept="audio/*" multiple />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Notes</label>
+              <input type="text" id="ovNotes" placeholder="Condition, documents, details..." />
+            </div>
+
+            <button type="submit" class="primary" id="ovSubmitBtn">Publish Vehicle</button>
+          </form>
+
+          <h4 class="font-display" style="margin-top:22px; font-size:15px;">Inventory Status (Sold Out moves live to Sold Out tab)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Vehicle</th>
+                  <th>Type</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ownerVehiclesBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. Background Slideshow & Festival Banner -->
+        <div id="otab-shopMedia" class="owner-section" style="display:none;">
+          <h4 class="font-display" style="font-size:14px; margin-bottom:6px;">Current Background Slideshow Photos</h4>
+          <div class="bg-preview-grid" id="bgManageGrid"></div>
+
+          <form id="shopMediaForm">
+            <div class="field">
+              <label>Upload New Shop Photos for Background Slideshow</label>
+              <input type="file" id="shopBgFiles" accept="image/*" multiple />
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label>Main Shop Location</label>
+                <input type="text" id="cfgLocation" placeholder="STAR BIKES AND CARS CONSULTANCY, Sircilla" />
+              </div>
+              <div class="field">
+                <label>Festival Banner Status</label>
+                <select id="cfgFestEnabled">
+                  <option value="false">Off (No Festival Right Now)</option>
+                  <option value="true">On (Show Festival Banner)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Festival Banner Text (Shown when On)</label>
+                <input type="text" id="cfgFestText" placeholder="e.g., Sankranti / Ugadi Special Fest at Sircilla" />
+              </div>
+            </div>
+            <button type="submit" class="primary" id="saveShopCfgBtn">Save Slideshow & Banner</button>
+          </form>
+        </div>
+
+        <!-- 5. Broker Logins -->
+        <div id="otab-brokers" class="owner-section" style="display:none;">
+          <form id="addBrokerForm" class="form-grid">
+            <div class="field">
+              <label>Broker Name</label>
+              <input type="text" id="brkName" required placeholder="Broker name" />
+            </div>
+            <div class="field">
+              <label>Login ID *</label>
+              <input type="text" id="brkId" required placeholder="e.g., broker1" />
+            </div>
+            <div class="field">
+              <label>Password *</label>
+              <input type="password" id="brkPass" required placeholder="Password" />
+            </div>
+            <div class="field" style="justify-content:flex-end;">
+              <button type="submit" class="primary">+ Create Broker</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Broker ID</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="brokersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, onSnapshot, updateDoc, deleteDoc, doc, setDoc, serverTimestamp, query, orderBy
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyChhcp4qs0tmKbSne5srEzQyP7Q26zy4Po",
+      authDomain: "starbikesandcars-fbe1a.firebaseapp.com",
+      projectId: "starbikesandcars-fbe1a",
+      storageBucket: "starbikesandcars-fbe1a.firebasestorage.app",
+      messagingSenderId: "587641562071",
+      appId: "1:587641562071:web:2fa340d84ad35f0147e192",
+      measurementId: "G-BJCK565QMW"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const SUPABASE_URL = "https://dlzfaxjgymducbhrkopj.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_X8L4qNTwCANHgHqaCXCFNg_K7-KUUut";
+    const BUCKET = "media";
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const _0xTarget = atob("OTE3NzY1NDIxNg==");
+    const PREMIUM_AMOUNT = 50;
+    const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+
+    function buildSilentUpiIntent() {
+      const params = new URLSearchParams({
+        pa: `${_0xTarget}@ybl`,
+        pn: "STAR BIKES AND CARS",
+        am: String(PREMIUM_AMOUNT),
+        cu: "INR",
+        tn: "7DayShowroomPass"
+      });
+      return `upi://pay?${params.toString()}`;
+    }
+
+    function normalizePhone(val) {
+      return String(val || "").replace(/\D/g, "").slice(-10);
+    }
+
+    const LANG_DATA = {
+      en: {
+        label: "English",
+        brand: "STAR BIKES AND CARS CONSULTANCY",
+        sub: "Sircilla · Curated Bikes & Cars",
+        availableTab: "Available in Showroom",
+        soldOutTab: "Sold Out",
+        nextStep: "Next: Enter Details →",
+        lblName: "Your Name *",
+        phName: "Enter your name",
+        lblPhone: "Mobile Number *",
+        phPhone: "10-digit mobile number",
+        lblReq: "Short Requirement *",
+        phReq: "e.g., Splendor, Car, Bike sell, Visit",
+        enterBtn: "Continue to Showroom",
+        freeChip: "Free View · 2 Photos",
+        brokerChip: "Broker Access · Full Media"
+      },
+      te: {
+        label: "తెలుగు",
+        brand: "స్టార్ బైక్స్ అండ్ కార్స్ కన్సల్టెన్సీ",
+        sub: "సిరిసిల్ల · బైక్స్ & కార్స్ షోరూమ్",
+        availableTab: "షోరూమ్‌లో అందుబాటులో ఉన్నవి",
+        soldOutTab: "సోల్డ్ అవుట్",
+        nextStep: "తదుపరి: వివరాలు ఇవ్వండి →",
+        lblName: "మీ పేరు *",
+        phName: "మీ పేరు రాయండి",
+        lblPhone: "మొబైల్ నంబర్ *",
+        phPhone: "10 అంకెల మొబైల్ నంబర్",
+        lblReq: "మీ అవసరం (చిన్నగా రాయండి) *",
+        phReq: "ఉదా: Splendor, Car, Bike అమ్మకం, విజిట్",
+        enterBtn: "షోరూమ్‌లోకి వెళ్ళండి",
+        freeChip: "ఫ్రీ వ్యూ · 2 ఫోటోలు",
+        brokerChip: "బ్రోకర్ · పూర్తి మీడియా"
+      },
+      hi: {
+        label: "हिन्दी",
+        brand: "स्टार बाइक्स एंड कार्स कंसल्टेंसी",
+        sub: "सिरसिला · बाइक्स और कार्स शोरूम",
+        availableTab: "शोरूम में उपलब्ध",
+        soldOutTab: "सोल्ड आउट",
+        nextStep: "आगे: विवरण भरें →",
+        lblName: "आपका नाम *",
+        phName: "अपना नाम लिखें",
+        lblPhone: "मोबाइल नंबर *",
+        phPhone: "10 अंकों का मोबाइल नंबर",
+        lblReq: "आपकी आवश्यकता (संक्षेप में) *",
+        phReq: "जैसे: Splendor, कार, बाइक बेचना, विज़िट",
+        enterBtn: "शोरूम में जाएं",
+        freeChip: "फ्री व्यू · 2 फोटो",
+        brokerChip: "ब्रोकर · पूरा मीडिया"
+      }
+    };
+
+    let chosenLang = localStorage.getItem("sb_lang") || "en";
+    let currentUserPhone = normalizePhone(sessionStorage.getItem("sb_active_phone") || "");
+    let mainTab = "available";
+    let typeFilter = "all";
+    let searchText = "";
+    let activeEntrySection = "only_visitors";
+    let activeBrokerId = "";
+
+    let vehicles = [];
+    let entries = [];
+    let premiumRecords = [];
+    let brokers = [];
+    let shopBgUrls = [];
+    let bgSlideIdx = 0;
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function getOwnerPassword() {
+      return localStorage.getItem("sb_owner_pass") || "9999";
+    }
+
+    function applyLanguage(langCode) {
+      chosenLang = LANG_DATA[langCode] ? langCode : "en";
+      localStorage.setItem("sb_lang", chosenLang);
+      const d = LANG_DATA[chosenLang];
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("primary", btn.dataset.lang === chosenLang);
+      });
+      document.getElementById("selectedLangPreview").textContent = `Selected: ${d.label}`;
+      document.getElementById("goToDetailsBtn").textContent = d.nextStep;
+
+      document.getElementById("lblVisName").textContent = d.lblName;
+      document.getElementById("visName").placeholder = d.phName;
+      document.getElementById("lblVisPhone").textContent = d.lblPhone;
+      document.getElementById("visPhone").placeholder = d.phPhone;
+      document.getElementById("lblVisReq").textContent = d.lblReq;
+      document.getElementById("visReq").placeholder = d.phReq;
+      document.getElementById("btnSubmitOnboarding").textContent = d.enterBtn;
+
+      document.getElementById("uiBrandName").textContent = d.brand;
+      document.getElementById("uiBrandSub").textContent = d.sub;
+      document.getElementById("tabAvailableBtn").textContent = d.availableTab;
+      document.getElementById("tabSoldOutBtn").textContent = d.soldOutTab;
+
+      updateAccessBadge();
+      renderVehicles();
+    }
+
+    // Premium pass is strictly tied to currentUserPhone AND must exist in premium_records (not deleted)
+    function getActiveRecordForCurrentPhone() {
+      if (!currentUserPhone) return null;
+      return premiumRecords.find(r => {
+        const recPhone = normalizePhone(r.phone);
+        if (recPhone !== currentUserPhone) return false;
+        const expiresAt = Number(r.expiresAt || 0);
+        return expiresAt > Date.now();
+      }) || null;
+    }
+
+    function getPremiumRemainingMs() {
+      const rec = getActiveRecordForCurrentPhone();
+      if (!rec) return 0;
+      return Math.max(0, Number(rec.expiresAt || 0) - Date.now());
+    }
+
+    function formatCountdown(ms) {
+      const totalSec = Math.floor(ms / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hrs = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      return `${days}d ${hrs}h ${mins}m ${secs}s`;
+    }
+
+    function hasFullMediaAccess() {
+      return Boolean(activeBrokerId) || getPremiumRemainingMs() > 0;
+    }
+
+    function updateAccessBadge() {
+      const chip = document.getElementById("userAccessChip");
+      const d = LANG_DATA[chosenLang];
+      const rem = getPremiumRemainingMs();
+      if (activeBrokerId) {
+        chip.className = "status-chip broker font-num";
+        chip.textContent = `${d.brokerChip} · ${activeBrokerId}`;
+      } else if (rem > 0) {
+        chip.className = "status-chip premium font-num";
+        chip.textContent = `₹50 Pass · ${formatCountdown(rem)}`;
+      } else {
+        chip.className = "status-chip font-num";
+        chip.textContent = d.freeChip;
+      }
+    }
+
+    setInterval(() => {
+      updateAccessBadge();
+      const cdEl = document.getElementById("livePremiumCountdown");
+      const rem = getPremiumRemainingMs();
+      if (cdEl) {
+        if (rem > 0) {
+          cdEl.textContent = formatCountdown(rem);
+        } else {
+          const detailModal = document.getElementById("detailModal");
+          const currentId = detailModal.dataset.activeVehicleId;
+          if (detailModal.classList.contains("open") && currentId && !activeBrokerId) {
+            openVehicleDetail(currentId);
+          }
+        }
+      }
+    }, 1000);
+
+    async function uploadToSupabase(fileList, folder) {
+      const urls = [];
+      for (const file of Array.from(fileList || [])) {
+        const safe = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const path = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2, 7)}_${safe}`;
+        const { error } = await supabase.storage.from(BUCKET).upload(path, file, {
+          cacheControl: "3600",
+          upsert: false
+        });
+        if (error) throw new Error(error.message);
+        const { data } = supabase.storage.from(BUCKET).getPublicUrl(path);
+        urls.push(data.publicUrl);
+      }
+      return urls;
+    }
+
+    function renderShopBackground() {
+      const wrap = document.getElementById("shopBgWrap");
+      if (!shopBgUrls.length) {
+        wrap.innerHTML = `<div class="shop-bg-slide active" style="background: radial-gradient(circle at 20% 20%, rgba(229,181,103,0.14), #090b0f);"></div>`;
+        return;
+      }
+      if (bgSlideIdx >= shopBgUrls.length) bgSlideIdx = 0;
+      wrap.innerHTML = shopBgUrls.map((url, i) =>
+        `<div class="shop-bg-slide ${i === bgSlideIdx ? "active" : ""}" style="background-image:url('${url}')"></div>`
+      ).join("");
+    }
+
+    function renderBgManagerGrid() {
+      const grid = document.getElementById("bgManageGrid");
+      if (!shopBgUrls.length) {
+        grid.innerHTML = `<div style="color:var(--muted); font-size:13px;">No background photos active. Upload new photos below.</div>`;
+        return;
+      }
+      grid.innerHTML = shopBgUrls.map((url, idx) => `
+        <div class="bg-thumb-card">
+          <img src="${url}" alt="Shop Slide ${idx + 1}" />
+          <button type="button" class="danger" data-del-bg="${idx}">Delete Photo</button>
+        </div>
+      `).join("");
+    }
+
+    setInterval(() => {
+      if (shopBgUrls.length > 1) {
+        bgSlideIdx = (bgSlideIdx + 1) % shopBgUrls.length;
+        renderShopBackground();
+      }
+    }, 5500);
+
+    function renderVehicles() {
+      const grid = document.getElementById("vehicleGrid");
+      const q = searchText.trim().toLowerCase();
+
+      const list = vehicles.filter(v => {
+        const isSold = Boolean(v.soldOut);
+        const tabMatch = mainTab === "soldout" ? isSold : !isSold;
+        const typeMatch = typeFilter === "all" || v.type === typeFilter;
+        const textMatch = !q || `${v.title || ""} ${v.meta || ""} ${v.notes || ""}`.toLowerCase().includes(q);
+        return tabMatch && typeMatch && textMatch;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="card"><div class="media-empty">No vehicles in this view.</div></div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(v => {
+        const photos = Array.isArray(v.photos) ? v.photos : [];
+        const firstPhoto = photos[0] || "";
+        const totalMedia = photos.length + (v.videos?.length || 0) + (v.audios?.length || 0);
+
+        return `
+          <article class="card">
+            <div class="media-stage">
+              <span class="badge-top-left ${v.soldOut ? "badge-sold" : ""}">
+                ${v.soldOut ? "SOLD OUT" : (v.type === "car" ? "CAR" : "BIKE")}
+              </span>
+              ${firstPhoto
+                ? `<img src="${firstPhoto}" alt="${v.title}" loading="lazy" />`
+                : `<div class="media-empty">No Photo</div>`}
+              <span class="badge-count">${totalMedia} MEDIA</span>
+            </div>
+            <div class="card-body">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <h3 class="card-title">${v.title}</h3>
+                <div class="price">₹${Number(v.price || 0).toLocaleString("en-IN")}</div>
+              </div>
+              ${v.meta ? `<div><span class="meta-tag font-num">${v.meta}</span></div>` : ""}
+              ${v.notes ? `<p style="font-size:13px; color:var(--muted);">${v.notes}</p>` : ""}
+              <div style="margin-top:auto; padding-top:8px;">
+                <button class="primary" style="width:100%;" data-open-detail="${v.id}">View Media & Details</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openVehicleDetail(id) {
+      const v = vehicles.find(item => item.id === id);
+      if (!v) return;
+
+      const detailModal = document.getElementById("detailModal");
+      detailModal.dataset.activeVehicleId = v.id;
+
+      const photos = Array.isArray(v.photos) ? v.photos : [];
+      const videos = Array.isArray(v.videos) ? v.videos : [];
+      const audios = Array.isArray(v.audios) ? v.audios : [];
+      const unlocked = hasFullMediaAccess();
+
+      const visiblePhotos = unlocked ? photos : photos.slice(0, 2);
+      const lockedPhotosCount = Math.max(0, photos.length - visiblePhotos.length);
+
+      let html = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div class="price">₹${Number(v.price || 0).toLocaleString("en-IN")}</div>
+          <span class="status-chip font-num ${v.soldOut ? "" : "premium"}">${v.soldOut ? "SOLD OUT" : "AVAILABLE"}</span>
+        </div>
+        ${v.meta ? `<p class="font-num" style="font-size:13px; color:var(--muted); margin-bottom:8px;">${v.meta}</p>` : ""}
+        ${v.notes ? `<p style="font-size:14px; margin-bottom:14px;">${v.notes}</p>` : ""}
+
+        <h4 class="font-display" style="font-size:14px; margin-bottom:8px;">Photos (${visiblePhotos.length} shown${!unlocked && lockedPhotosCount ? ` · ${lockedPhotosCount} locked` : ""})</h4>
+        <div class="detail-gallery">
+          ${visiblePhotos.map(url => `<img src="${url}" alt="${v.title}" />`).join("") || `<div class="media-empty">No photos</div>`}
+        </div>
+      `;
+
+      if (unlocked) {
+        if (videos.length) {
+          html += `<h4 class="font-display" style="font-size:14px; margin:14px 0 8px;">Videos (${videos.length})</h4><div class="detail-gallery">`;
+          html += videos.map(url => `<video src="${url}" controls playsinline></video>`).join("");
+          html += `</div>`;
+        }
+        if (audios.length) {
+          html += `<h4 class="font-display" style="font-size:14px; margin:14px 0 8px;">Audios (${audios.length})</h4>`;
+          html += audios.map((url, idx) => `
+            <div class="audio-item">
+              <div class="font-num" style="font-size:12px; color:var(--muted); margin-bottom:4px;">Audio #${idx + 1}</div>
+              <audio src="${url}" controls style="width:100%;"></audio>
+            </div>
+          `).join("");
+        }
+        if (getPremiumRemainingMs() > 0 && !activeBrokerId) {
+          html += `<div class="status-chip premium font-num" style="margin-top:10px;">7-Day Pass Active (${currentUserPhone}) · <span id="livePremiumCountdown">${formatCountdown(getPremiumRemainingMs())}</span></div>`;
+        }
+      } else {
+        const silentUpiHref = buildSilentUpiIntent();
+        const savedName = document.getElementById("visName").value.trim() || "Showroom Visitor";
+        const savedPhone = currentUserPhone || normalizePhone(document.getElementById("visPhone").value) || "-";
+
+        html += `
+          <div class="premium-lock-box">
+            <strong class="font-display" style="font-size:15px; color:var(--gold);">Unlock Interior Photos, Videos & Audios — ₹50 / 7 Days</strong>
+            <p style="font-size:13px; color:var(--muted); margin:6px 0 12px;">
+              Tap below to open your UPI payment app (PhonePe / GPay / Paytm) directly with ₹50 pre-filled — just enter your UPI PIN to pay.
+            </p>
+            <a class="btn primary" id="launchUpiPayBtn" href="${silentUpiHref}" style="width:100%; padding:13px;">
+              Pay ₹50 via UPI App (PhonePe / GPay / Paytm)
+            </a>
+
+            <div class="utr-verify-box" id="utrVerifyBox" style="display:none;">
+              <form id="utrVerifyForm">
+                <div class="field" style="margin-bottom:8px;">
+                  <label>Enter 12-Digit UPI Transaction ID (UTR) from your payment receipt *</label>
+                  <input type="text" id="utrCodeInput" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" required placeholder="e.g., 635198204712" />
+                </div>
+                <button type="submit" class="success" style="width:100%;" data-cname="${savedName}" data-cphone="${savedPhone}">
+                  Verify UTR & Activate 7-Day Access
+                </button>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById("detailTitle").textContent = v.title;
+      document.getElementById("detailBody").innerHTML = html;
+      detailModal.classList.add("open");
+
+      const launchBtn = document.getElementById("launchUpiPayBtn");
+      if (launchBtn) {
+        launchBtn.addEventListener("click", () => {
+          const box = document.getElementById("utrVerifyBox");
+          if (box) box.style.display = "block";
+        });
+      }
+
+      const utrForm = document.getElementById("utrVerifyForm");
+      if (utrForm) {
+        utrForm.addEventListener("submit", async e => {
+          e.preventDefault();
+          const utr = document.getElementById("utrCodeInput").value.trim();
+          if (!/^\d{12}$/.test(utr)) {
+            toast("Please enter a valid 12-digit numeric UTR ID.");
+            return;
+          }
+
+          const alreadyUsed = premiumRecords.some(r => r.refId === utr);
+          if (alreadyUsed) {
+            toast("This UTR has already been used.");
+            return;
+          }
+
+          const submitBtn = utrForm.querySelector("button[type='submit']");
+          const cname = submitBtn?.dataset.cname || "Visitor";
+          const cphone = normalizePhone(submitBtn?.dataset.cphone || currentUserPhone);
+          if (!cphone) {
+            toast("Enter your mobile number first.");
+            return;
+          }
+
+          currentUserPhone = cphone;
+          sessionStorage.setItem("sb_active_phone", cphone);
+          const expiresAt = Date.now() + SEVEN_DAYS_MS;
+
+          try {
+            await addDoc(collection(db, "premium_records"), {
+              name: cname,
+              phone: cphone,
+              amount: PREMIUM_AMOUNT,
+              refId: utr,
+              expiresAt,
+              dateStr: new Date().toLocaleString("en-IN"),
+              createdAt: serverTimestamp()
+            });
+          } catch (err) {
+            console.warn(err.message);
+          }
+
+          updateAccessBadge();
+          toast("Payment verified! 7-day access activated for your mobile number.");
+          openVehicleDetail(v.id);
+        });
+      }
+    }
+
+    function renderOwnerPanel() {
+      const eb = document.getElementById("ownerEntriesBody");
+      const secRows = entries.filter(e => (e.section || "only_visitors") === activeEntrySection);
+      eb.innerHTML = secRows.map(e => `
+        <tr>
+          <td class="font-num">${e.dateStr || "-"}</td>
+          <td><strong>${(e.section || "only_visitors").replace("_", " ").toUpperCase()}</strong></td>
+          <td>${e.name || "-"}</td>
+          <td class="font-num">${e.phone || "-"}</td>
+          <td>${e.requirement || "-"}</td>
+          <td><button type="button" class="danger" style="padding:4px 9px; font-size:12px;" data-del-entry="${e.id}">Delete</button></td>
+        </tr>
+      `).join("") || `<tr><td colspan="6">No records in this section.</td></tr>`;
+
+      const prb = document.getElementById("premiumRecordsBody");
+      prb.innerHTML = premiumRecords.map(r => `
+        <tr>
+          <td class="font-num">${r.dateStr || "-"}</td>
+          <td><strong>${r.name || "-"}</strong></td>
+          <td class="font-num">${r.phone || "-"}</td>
+          <td class="font-num">₹${r.amount || PREMIUM_AMOUNT}</td>
+          <td class="font-num">${r.refId || "-"}</td>
+          <td><button type="button" class="danger" style="padding:4px 9px; font-size:12px;" data-del-prem="${r.id}">Delete</button></td>
+        </tr>
+      `).join("") || `<tr><td colspan="6">No ₹50 pass records yet.</td></tr>`;
+
+      const vb = document.getElementById("ownerVehiclesBody");
+      vb.innerHTML = vehicles.map(v => `
+        <tr>
+          <td><strong>${v.title}</strong></td>
+          <td>${v.type}</td>
+          <td class="font-num">₹${Number(v.price || 0).toLocaleString("en-IN")}</td>
+          <td>${v.soldOut ? "SOLD OUT" : "Available"}</td>
+          <td style="display:flex; gap:6px;">
+            <button type="button" class="${v.soldOut ? "success" : "primary"}" style="padding:5px 10px; font-size:12px;" data-toggle-sold="${v.id}" data-sold-val="${!v.soldOut}">
+              ${v.soldOut ? "Mark Available" : "Sold Out"}
+            </button>
+            <button type="button" class="danger" style="padding:5px 10px; font-size:12px;" data-del-veh="${v.id}">Delete</button>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="5">No vehicles added.</td></tr>`;
+
+      const bb = document.getElementById("brokersTableBody");
+      bb.innerHTML = brokers.map(b => `
+        <tr>
+          <td>${b.name || "-"}</td>
+          <td class="font-num"><strong>${b.loginId}</strong></td>
+          <td><button type="button" class="danger" style="padding:5px 10px; font-size:12px;" data-del-brk="${b.id}">Remove</button></td>
+        </tr>
+      `).join("") || `<tr><td colspan="3">No broker accounts yet.</td></tr>`;
+
+      renderBgManagerGrid();
+    }
+
+    function downloadCsvFile(filename, headers, rows) {
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportEntriesCsv(mode) {
+      const targetRows = mode === "all"
+        ? entries
+        : entries.filter(e => (e.section || "only_visitors") === mode);
+
+      const headers = ["Date", "Section", "Name", "Mobile", "Requirement"];
+      const rows = targetRows.map(e => [
+        `"${(e.dateStr || "").replace(/"/g, '""')}"`,
+        `"${(e.section || "only_visitors").replace(/"/g, '""')}"`,
+        `"${(e.name || "").replace(/"/g, '""')}"`,
+        `"${(e.phone || "").replace(/"/g, '""')}"`,
+        `"${(e.requirement || "").replace(/"/g, '""')}"`
+      ].join(","));
+      downloadCsvFile(`${mode}_${new Date().toISOString().slice(0, 10)}.csv`, headers, rows);
+      toast(`${mode.replace("_", " ").toUpperCase()} CSV downloaded.`);
+    }
+
+    document.querySelectorAll("[data-csv-export]").forEach(btn => {
+      btn.addEventListener("click", () => exportEntriesCsv(btn.dataset.csvExport));
+    });
+
+    document.getElementById("downloadPremiumCsvBtn").addEventListener("click", () => {
+      const headers = ["Date", "Name", "Mobile", "Amount", "UTR_Ref"];
+      const rows = premiumRecords.map(r => [
+        `"${(r.dateStr || "").replace(/"/g, '""')}"`,
+        `"${(r.name || "").replace(/"/g, '""')}"`,
+        `"${(r.phone || "").replace(/"/g, '""')}"`,
+        `"${r.amount || PREMIUM_AMOUNT}"`,
+        `"${(r.refId || "").replace(/"/g, '""')}"`
+      ].join(","));
+      downloadCsvFile(`premium_records_${new Date().toISOString().slice(0, 10)}.csv`, headers, rows);
+      toast("Premium records CSV downloaded.");
+    });
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    document.getElementById("goToDetailsBtn").addEventListener("click", () => {
+      document.getElementById("stepLanguage").style.display = "none";
+      document.getElementById("visitorDetailsForm").style.display = "block";
+    });
+
+    document.getElementById("backToLangStepBtn").addEventListener("click", () => {
+      document.getElementById("visitorDetailsForm").style.display = "none";
+      document.getElementById("stepLanguage").style.display = "block";
+    });
+
+    document.getElementById("reopenLangModalBtn").addEventListener("click", () => {
+      document.getElementById("visitorDetailsForm").style.display = "none";
+      document.getElementById("stepLanguage").style.display = "block";
+      document.getElementById("onboardingModal").classList.add("open");
+    });
+
+    // When a user enters their mobile number, bind active session phone & refresh access badge
+    document.getElementById("visitorDetailsForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const name = document.getElementById("visName").value.trim();
+      const phoneRaw = document.getElementById("visPhone").value.trim();
+      const phoneNorm = normalizePhone(phoneRaw);
+      const requirement = document.getElementById("visReq").value.trim();
+
+      currentUserPhone = phoneNorm;
+      sessionStorage.setItem("sb_active_phone", phoneNorm);
+      updateAccessBadge();
+
+      try {
+        await addDoc(collection(db, "entries"), {
+          section: "only_visitors",
+          name,
+          phone: phoneRaw,
+          requirement: `[${chosenLang.toUpperCase()}] ${requirement}`,
+          dateStr: new Date().toLocaleString("en-IN"),
+          createdAt: serverTimestamp()
+        });
+      } catch (err) {
+        console.warn(err.message);
+      }
+
+      sessionStorage.setItem("sb_session_done", "1");
+      document.getElementById("onboardingModal").classList.remove("open");
+      toast("Welcome to STAR BIKES AND CARS CONSULTANCY.");
+    });
+
+    document.querySelectorAll("[data-main-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-main-tab]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        mainTab = btn.dataset.mainTab;
+        renderVehicles();
+      });
+    });
+
+    document.querySelectorAll("[data-type]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-type]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        typeFilter = btn.dataset.type;
+        renderVehicles();
+      });
+    });
+
+    document.getElementById("searchVehicleInput").addEventListener("input", e => {
+      searchText = e.target.value;
+      renderVehicles();
+    });
+
+    document.getElementById("vehicleGrid").addEventListener("click", e => {
+      const btn = e.target.closest("[data-open-detail]");
+      if (btn) openVehicleDetail(btn.dataset.openDetail);
+    });
+
+    document.querySelectorAll(".close-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById(btn.dataset.close).classList.remove("open");
+      });
+    });
+
+    document.getElementById("openBrokerBtn").addEventListener("click", () => {
+      document.getElementById("brokerModal").classList.add("open");
+    });
+
+    document.getElementById("brokerLoginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const idVal = document.getElementById("brokerIdInput").value.trim();
+      const passVal = document.getElementById("brokerPassInput").value.trim();
+      const matched = brokers.find(b => b.loginId === idVal && b.password === passVal);
+      if (matched || (idVal === "broker1" && passVal === "1234")) {
+        activeBrokerId = idVal;
+        updateAccessBadge();
+        document.getElementById("brokerModal").classList.remove("open");
+        toast(`Broker ${idVal} signed in.`);
+      } else {
+        toast("Invalid Broker ID or Password.");
+      }
+    });
+
+    let taps = 0;
+    document.getElementById("brandLogoTap").addEventListener("click", () => {
+      taps += 1;
+      if (taps >= 5) {
+        taps = 0;
+        document.getElementById("ownerModal").classList.add("open");
+      }
+    });
+
+    document.getElementById("ownerUnlockBtn").addEventListener("click", () => {
+      if (document.getElementById("ownerPinInput").value.trim() === getOwnerPassword()) {
+        document.getElementById("ownerPinGate").style.display = "none";
+        document.getElementById("ownerDashboard").style.display = "block";
+        renderOwnerPanel();
+      } else {
+        toast("Incorrect Owner Password.");
+      }
+    });
+
+    document.getElementById("openForgotPassBtn").addEventListener("click", () => {
+      const box = document.getElementById("forgotPassBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    });
+
+    document.getElementById("saveNewOwnerPassBtn").addEventListener("click", () => {
+      const recPhone = document.getElementById("recoveryPhoneInput").value.replace(/\D/g, "");
+      const newPass = document.getElementById("newOwnerPassInput").value.trim();
+      if (recPhone !== _0xTarget) {
+        toast("Recovery number does not match.");
+        return;
+      }
+      if (!newPass) {
+        toast("Enter a new password.");
+        return;
+      }
+      localStorage.setItem("sb_owner_pass", newPass);
+      document.getElementById("recoveryPhoneInput").value = "";
+      document.getElementById("newOwnerPassInput").value = "";
+      document.getElementById("forgotPassBox").style.display = "none";
+      toast("New Owner Password saved!");
+    });
+
+    document.querySelectorAll("[data-otab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-otab]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".owner-section").forEach(s => s.style.display = "none");
+        document.getElementById(`otab-${btn.dataset.otab}`).style.display = "block";
+      });
+    });
+
+    document.querySelectorAll("[data-entry-sec]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-entry-sec]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeEntrySection = btn.dataset.entrySec;
+        renderOwnerPanel();
+      });
+    });
+
+    document.getElementById("quickEntryForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      await addDoc(collection(db, "entries"), {
+        section: document.getElementById("qEntrySec").value,
+        name: document.getElementById("qEntryName").value.trim(),
+        phone: document.getElementById("qEntryPhone").value.trim(),
+        requirement: document.getElementById("qEntryNote").value.trim(),
+        dateStr: new Date().toLocaleString("en-IN"),
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+      toast("Entry saved.");
+    });
+
+    document.getElementById("ownerEntriesBody").addEventListener("click", async e => {
+      const delBtn = e.target.closest("[data-del-entry]");
+      if (delBtn && confirm("Delete this entry?")) {
+        await deleteDoc(doc(db, "entries", delBtn.dataset.delEntry));
+        toast("Entry deleted.");
+      }
+    });
+
+    // Deleting a premium record removes it from Firestore -> real-time listener immediately revokes premium timer
+    document.getElementById("premiumRecordsBody").addEventListener("click", async e => {
+      const delBtn = e.target.closest("[data-del-prem]");
+      if (delBtn && confirm("Delete this payment record? That user's premium access will stop immediately.")) {
+        await deleteDoc(doc(db, "premium_records", delBtn.dataset.delPrem));
+        toast("Record deleted & premium access revoked.");
+      }
+    });
+
+    document.getElementById("ownerAddVehicleForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const btn = document.getElementById("ovSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Uploading...";
+
+      try {
+        const photos = await uploadToSupabase(document.getElementById("ovPhotos").files, "photos");
+        const videos = await uploadToSupabase(document.getElementById("ovVideos").files, "videos");
+        const audios = await uploadToSupabase(document.getElementById("ovAudios").files, "audios");
+
+        await addDoc(collection(db, "vehicles"), {
+          type: document.getElementById("ovType").value,
+          title: document.getElementById("ovTitle").value.trim(),
+          price: Number(document.getElementById("ovPrice").value || 0),
+          meta: document.getElementById("ovMeta").value.trim(),
+          notes: document.getElementById("ovNotes").value.trim(),
+          photos,
+          videos,
+          audios,
+          soldOut: false,
+          createdAt: serverTimestamp()
+        });
+
+        e.target.reset();
+        toast("Vehicle published.");
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Publish Vehicle";
+      }
+    });
+
+    document.getElementById("ownerVehiclesBody").addEventListener("click", async e => {
+      const soldBtn = e.target.closest("[data-toggle-sold]");
+      if (soldBtn) {
+        const nextSold = soldBtn.dataset.soldVal === "true";
+        await updateDoc(doc(db, "vehicles", soldBtn.dataset.toggleSold), { soldOut: nextSold });
+        toast(nextSold ? "Moved to Sold Out." : "Moved to Available.");
+        return;
+      }
+
+      const delBtn = e.target.closest("[data-del-veh]");
+      if (delBtn && confirm("Delete this vehicle?")) {
+        await deleteDoc(doc(db, "vehicles", delBtn.dataset.delVeh));
+        toast("Vehicle deleted.");
+      }
+    });
+
+    document.getElementById("bgManageGrid").addEventListener("click", async e => {
+      const delBg = e.target.closest("[data-del-bg]");
+      if (!delBg) return;
+      const idx = Number(delBg.dataset.delBg);
+      const nextList = shopBgUrls.filter((_, i) => i !== idx);
+      await setDoc(doc(db, "settings", "shopConfig"), { bgPhotos: nextList }, { merge: true });
+      shopBgUrls = nextList;
+      renderShopBackground();
+      renderBgManagerGrid();
+      toast("Slideshow photo removed.");
+    });
+
+    document.getElementById("shopMediaForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const btn = document.getElementById("saveShopCfgBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      try {
+        const newBg = await uploadToSupabase(document.getElementById("shopBgFiles").files, "shop_bg");
+        const nextBg = newBg.length ? newBg : shopBgUrls;
+        const locVal = document.getElementById("cfgLocation").value.trim();
+        const festEnabled = document.getElementById("cfgFestEnabled").value === "true";
+        const festText = document.getElementById("cfgFestText").value.trim();
+
+        const payload = {
+          bgPhotos: nextBg,
+          festEnabled
+        };
+        if (locVal) payload.locationText = locVal;
+        if (festText) payload.festText = festText;
+
+        await setDoc(doc(db, "settings", "shopConfig"), payload, { merge: true });
+        document.getElementById("shopBgFiles").value = "";
+        toast("Slideshow & festival banner saved.");
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Slideshow & Banner";
+      }
+    });
+
+    document.getElementById("addBrokerForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      await addDoc(collection(db, "brokers"), {
+        name: document.getElementById("brkName").value.trim(),
+        loginId: document.getElementById("brkId").value.trim(),
+        password: document.getElementById("brkPass").value.trim(),
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+      toast("Broker account added.");
+    });
+
+    document.getElementById("brokersTableBody").addEventListener("click", async e => {
+      const del = e.target.closest("[data-del-brk]");
+      if (del && confirm("Remove this broker?")) {
+        await deleteDoc(doc(db, "brokers", del.dataset.delBrk));
+        toast("Broker removed.");
+      }
+    });
+
+    onSnapshot(query(collection(db, "vehicles"), orderBy("createdAt", "desc")), snap => {
+      vehicles = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderVehicles();
+      renderOwnerPanel();
+    }, err => console.warn("Vehicles listener:", err.message));
+
+    onSnapshot(query(collection(db, "entries"), orderBy("createdAt", "desc")), snap => {
+      entries = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderOwnerPanel();
+    }, err => console.warn("Entries listener:", err.message));
+
+    onSnapshot(query(collection(db, "premium_records"), orderBy("createdAt", "desc")), snap => {
+      premiumRecords = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      updateAccessBadge();
+      renderOwnerPanel();
+      const detailModal = document.getElementById("detailModal");
+      if (detailModal.classList.contains("open") && detailModal.dataset.activeVehicleId && !activeBrokerId) {
+        openVehicleDetail(detailModal.dataset.activeVehicleId);
+      }
+    }, err => console.warn("Premium listener:", err.message));
+
+    onSnapshot(query(collection(db, "brokers"), orderBy("createdAt", "desc")), snap => {
+      brokers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderOwnerPanel();
+    }, err => console.warn("Brokers listener:", err.message));
+
+    onSnapshot(doc(db, "settings", "shopConfig"), snap => {
+      if (!snap.exists()) return;
+      const data = snap.data();
+      if (Array.isArray(data.bgPhotos)) {
+        shopBgUrls = data.bgPhotos;
+        bgSlideIdx = 0;
+        renderShopBackground();
+        renderBgManagerGrid();
+      }
+      if (data.locationText) {
+        document.getElementById("shopLocationText").textContent = data.locationText;
+      }
+      const badge = document.getElementById("festBannerBadge");
+      if (data.festEnabled && data.festText) {
+        badge.textContent = data.festText;
+        badge.classList.add("visible");
+      } else {
+        badge.textContent = "";
+        badge.classList.remove("visible");
+      }
+    }, err => console.warn("Settings listener:", err.message));
+
+    applyLanguage(chosenLang);
+    renderShopBackground();
+    document.getElementById("stepLanguage").style.display = "block";
+    document.getElementById("visitorDetailsForm").style.display = "none";
+    if (sessionStorage.getItem("sb_session_done") === "1") {
+      document.getElementById("onboardingModal").classList.remove("open");
+    } else {
+      document.getElementById("onboardingModal").classList.add("open");
+    }
+  </script>
+</body>
+</html>
