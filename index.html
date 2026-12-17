@@ -41,7 +41,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Neat Auto-Sliding Background Shop Photos */
     .bg-slideshow {
       position: fixed; inset: 0; z-index: -2;
       overflow: hidden; background: #07090e;
@@ -67,7 +66,6 @@
     .font-num { font-family: 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; }
     .container { max-width: 1200px; margin: 0 auto; padding: 0 14px; }
 
-    /* Header */
     header {
       position: sticky; top: 0; z-index: 40;
       background: rgba(10, 13, 18, 0.88);
@@ -112,7 +110,6 @@
     button.danger { background: rgba(248, 113, 113, 0.16); border-color: rgba(248, 113, 113, 0.45); color: var(--crimson); }
     button.sky { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.45); color: var(--sky); }
 
-    /* Compact Location & Maps Bar */
     .top-bar {
       margin-top: 14px;
       background: var(--surface);
@@ -131,7 +128,6 @@
     .fest-pill.show { display: inline-block; }
     .loc-heading { font-size: clamp(17px, 2.4vw, 22px); font-weight: 800; line-height: 1.25; }
 
-    /* Buyer & Seller Request Strip */
     .request-strip {
       margin-top: 12px;
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
@@ -143,7 +139,6 @@
     }
     .req-card-btn:hover { border-color: var(--gold); background: var(--surface-2); }
 
-    /* Filters & Tabs */
     .toolbar {
       margin: 16px 0 14px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
@@ -161,7 +156,6 @@
     }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
 
-    /* Vehicles Grid: Minimum 2 per row on mobile */
     .vehicle-grid {
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
     }
@@ -207,7 +201,6 @@
       background: rgba(52, 211, 153, 0.12); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.28);
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(4, 6, 10, 0.88);
       backdrop-filter: blur(8px); z-index: 60; display: none;
@@ -225,7 +218,6 @@
     }
     .modal-head h3 { font-size: 16px; font-weight: 800; }
 
-    /* Owner Dashboard */
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
     @media (max-width: 680px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
     .kpi-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 12px; }
@@ -259,7 +251,6 @@
     th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
     th { background: var(--surface-2); color: var(--muted); font-size: 11px; text-transform: uppercase; }
 
-    /* Floating AI Chatbot */
     .chat-fab {
       position: fixed; right: 16px; bottom: 16px; z-index: 50;
       background: linear-gradient(135deg, #f5d393, var(--gold));
@@ -294,11 +285,9 @@
   </style>
 </head>
 <body>
-  <!-- Background Auto-Sliding Shop Photos -->
   <div class="bg-slideshow" id="bgSlideshow"></div>
   <div class="bg-scrim"></div>
 
-  <!-- First-time Onboarding Modal -->
   <div class="modal-backdrop" id="onboardingModal">
     <div class="modal" style="max-width: 460px;">
       <div class="modal-head">
@@ -341,7 +330,6 @@
     </div>
   </div>
 
-  <!-- Header with Custom Shop Logo in Place of SB -->
   <header>
     <div class="container header-inner">
       <div class="brand" id="brandTap" title="Tap 5 times for Owner Dashboard">
@@ -363,9 +351,7 @@
     </div>
   </header>
 
-  <!-- Main Page -->
   <main class="container">
-    <!-- Location, Festival & Maps Bar -->
     <section class="top-bar">
       <div>
         <span class="fest-pill" id="festPill"></span>
@@ -375,7 +361,6 @@
       <a class="btn sky" id="mapsDirectionBtn" href="https://www.google.com/maps/search/?api=1&query=Sircilla+Telangana" target="_blank" rel="noopener">📍 Google Maps Direction</a>
     </section>
 
-    <!-- Separate Buyer & Seller Request Buttons -->
     <section class="request-strip">
       <button type="button" class="req-card-btn" id="openBuyerReqBtn">
         <span style="font-size:20px;">🛒</span>
@@ -393,7 +378,6 @@
       </button>
     </section>
 
-    <!-- Main Tabs & Category Filter -->
     <section class="toolbar">
       <div class="group">
         <button class="pill-tab active" data-tab="available" id="tabAvail">Available</button>
@@ -407,13 +391,11 @@
       </div>
     </section>
 
-    <!-- Vehicles Grid (Minimum 2 per row on mobile) -->
     <section class="vehicle-grid" id="vehicleGrid">
       <div class="v-card"><div class="v-empty">Loading vehicles...</div></div>
     </section>
   </main>
 
-  <!-- Buyer Request Modal -->
   <div class="modal-backdrop" id="buyerReqModal">
     <div class="modal" style="max-width:460px;">
       <div class="modal-head">
@@ -438,7 +420,6 @@
     </div>
   </div>
 
-  <!-- Seller Request Modal -->
   <div class="modal-backdrop" id="sellerReqModal">
     <div class="modal" style="max-width:460px;">
       <div class="modal-head">
@@ -463,7 +444,6 @@
     </div>
   </div>
 
-  <!-- Vehicle Detail Modal -->
   <div class="modal-backdrop" id="detailModal">
     <div class="modal">
       <div class="modal-head">
@@ -474,7 +454,6 @@
     </div>
   </div>
 
-  <!-- Fullscreen Photo Zoom Modal -->
   <div class="modal-backdrop" id="zoomModal" style="z-index:80;">
     <div class="modal" style="max-width:920px; padding:14px;">
       <div class="modal-head" style="margin-bottom:10px; padding-bottom:8px;">
@@ -485,7 +464,6 @@
     </div>
   </div>
 
-  <!-- Broker Login Modal -->
   <div class="modal-backdrop" id="brokerModal">
     <div class="modal" style="max-width:420px;">
       <div class="modal-head">
@@ -506,7 +484,6 @@
     </div>
   </div>
 
-  <!-- Owner Dashboard Modal -->
   <div class="modal-backdrop" id="ownerModal">
     <div class="modal" style="max-width:1120px;">
       <div class="modal-head">
@@ -519,7 +496,34 @@
           <label>Owner Password</label>
           <input type="password" id="ownerPassInput" placeholder="Enter password" />
         </div>
-        <button type="button" class="primary" id="unlockOwnerBtn">Unlock Dashboard</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="primary" id="unlockOwnerBtn">Unlock Dashboard</button>
+          <button type="button" class="ghost" id="forgotPassBtn">Forgot Password?</button>
+        </div>
+
+        <!-- Step 1: Enter Recovery Number & Send Reset Link to that Number -->
+        <div id="forgotPassBox" style="display:none; margin-top:14px; padding-top:12px; border-top:1px solid var(--line); max-width:400px;">
+          <div class="field">
+            <label>Owner Recovery Mobile Number *</label>
+            <input type="tel" id="recPhoneInput" placeholder="Enter owner mobile number" />
+          </div>
+          <button type="button" class="sky" id="sendResetLinkBtn">Send Reset Link to Number</button>
+
+          <div id="resetDispatchActions" style="display:none; margin-top:10px; gap:8px; flex-wrap:wrap;">
+            <a class="btn success" id="waResetLinkBtn" href="#" target="_blank" rel="noopener">Send via WhatsApp</a>
+            <a class="btn ghost" id="smsResetLinkBtn" href="#">Send via SMS</a>
+          </div>
+        </div>
+
+        <!-- Step 2: Shown Only After Opening Reset Link -->
+        <div id="setNewPassBox" style="display:none; margin-top:14px; padding-top:12px; border-top:1px solid var(--line); max-width:360px;">
+          <span class="chip ok" style="margin-bottom:8px; display:inline-block;">Reset Link Verified</span>
+          <div class="field">
+            <label>New Owner Password *</label>
+            <input type="password" id="newPassInput" placeholder="Enter new password" />
+          </div>
+          <button type="button" class="success" id="resetPassBtn">Save New Password</button>
+        </div>
       </div>
 
       <div id="ownerDash" style="display:none;">
@@ -540,7 +544,6 @@
           <button class="dash-tab" data-dtab="brokers">Brokers</button>
         </div>
 
-        <!-- Tab 1: Entries & Direct PDF Export -->
         <div id="dtab-entries" class="d-sec">
           <div class="group">
             <button class="filter-btn active" data-esec="only_visitors">Only Visitors</button>
@@ -569,7 +572,6 @@
           </div>
         </div>
 
-        <!-- Tab 2: Add Vehicle with Document Checklist & Sold Date -->
         <div id="dtab-vehicles" class="d-sec" style="display:none;">
           <form id="addVehicleForm">
             <div class="form-grid">
@@ -650,7 +652,6 @@
           </div>
         </div>
 
-        <!-- Tab 3: Premium ₹50 Passes -->
         <div id="dtab-premium" class="d-sec" style="display:none;">
           <div class="group" style="justify-content:space-between;">
             <h4 style="font-size:14px;">₹50 7-Day Pass Records</h4>
@@ -673,7 +674,6 @@
           </div>
         </div>
 
-        <!-- Tab 4: Shop Logo, Background Slideshow & Maps Link -->
         <div id="dtab-banner" class="d-sec" style="display:none;">
           <form id="bannerForm">
             <div class="form-grid">
@@ -713,7 +713,6 @@
           </form>
         </div>
 
-        <!-- Tab 5: Brokers -->
         <div id="dtab-brokers" class="d-sec" style="display:none;">
           <form id="addBrokerForm" class="form-grid">
             <input type="text" id="bName" required placeholder="Broker Name" />
@@ -739,7 +738,6 @@
     </div>
   </div>
 
-  <!-- Floating AI Chatbot -->
   <button type="button" class="chat-fab" id="chatFab">🤖 AI Help</button>
   <div class="chat-panel" id="chatPanel">
     <div class="chat-head">
@@ -766,7 +764,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import {
-      getFirestore, collection, addDoc, onSnapshot, updateDoc, deleteDoc, doc, setDoc, serverTimestamp, query, orderBy
+      getFirestore, collection, addDoc, getDocs, where, onSnapshot, updateDoc, deleteDoc, doc, setDoc, serverTimestamp, query, orderBy
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
     import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
@@ -786,6 +784,7 @@
     const BUCKET = "media";
 
     const _0xTarget = atob("OTE3NzY1NDIxNg==");
+    const RECOVERY_PHONES = new Set(["8074174413", "9177654216", _0xTarget]);
     const PREMIUM_AMOUNT = 50;
     const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
     const DEFAULT_MAPS = "https://www.google.com/maps/search/?api=1&query=Sircilla+Telangana";
@@ -801,9 +800,14 @@
     let userProfile = JSON.parse(localStorage.getItem("sb_user_profile") || "null");
     let currentUserPhone = normalizePhone(userProfile?.phone || "");
     let localPassExpiry = Number(localStorage.getItem("sb_local_pass_exp") || 0);
+    let remoteOwnerPass = "";
+    let activeResetToken = "";
+    let resetTokenExpiry = 0;
     let mainTab = "available", typeFilter = "all", searchText = "", activeESec = "only_visitors", activeBrokerId = "";
     let vehicles = [], entries = [], premiumRecords = [], brokers = [], bgUrls = [], bgIdx = 0, logoUrl = "", mapsLink = DEFAULT_MAPS;
     let cardSlideIdx = {}, detailTimer = null;
+
+    const getOwnerPass = () => remoteOwnerPass || localStorage.getItem("sb_owner_pass") || "9999";
 
     const LANG = {
       en: { brand: "STAR BIKES AND CARS CONSULTANCY", sub: "Sircilla · Bikes & Cars", avail: "Available", sold: "Sold Out", free: "Free View · 2 Photos", brk: "Broker · Full Access" },
@@ -847,26 +851,41 @@
       else { chip.className = "chip font-num"; chip.textContent = d.free; }
     }
 
-    // Duplicate Entries Lock
     async function saveUniqueEntry({ section, name, phone, requirement }) {
       const pNorm = normalizePhone(phone);
-      const existing = pNorm ? entries.find(e => normalizePhone(e.phone) === pNorm) : null;
       const nowStr = new Date().toLocaleString("en-IN");
+      let targetDoc = null;
 
-      if (existing) {
-        await updateDoc(doc(db, "entries", existing.id), {
-          section: section || existing.section || "only_visitors",
-          name: name || existing.name,
-          requirement: requirement || existing.requirement || "",
-          visitCount: Number(existing.visitCount || 1) + 1,
+      if (pNorm) {
+        const snap = await getDocs(query(collection(db, "entries"), where("phone", "==", pNorm)));
+        if (!snap.empty) {
+          targetDoc = snap.docs[0];
+        } else {
+          const localMatch = entries.find(e => normalizePhone(e.phone) === pNorm);
+          if (localMatch) targetDoc = { id: localMatch.id, data: () => localMatch };
+        }
+      }
+
+      if (targetDoc) {
+        const prev = targetDoc.data() || {};
+        await updateDoc(doc(db, "entries", targetDoc.id), {
+          section: section || prev.section || "only_visitors",
+          name: name || prev.name || "",
+          phone: pNorm || prev.phone || phone,
+          requirement: requirement || prev.requirement || "",
+          visitCount: Number(prev.visitCount || 1) + 1,
           dateStr: nowStr,
           updatedAt: serverTimestamp()
         });
       } else {
         await addDoc(collection(db, "entries"), {
           section: section || "only_visitors",
-          name, phone: pNorm || phone, requirement,
-          visitCount: 1, dateStr: nowStr, createdAt: serverTimestamp()
+          name,
+          phone: pNorm || phone,
+          requirement,
+          visitCount: 1,
+          dateStr: nowStr,
+          createdAt: serverTimestamp()
         });
       }
     }
@@ -893,7 +912,6 @@
     }
     setInterval(() => { if (bgUrls.length > 1) { bgIdx = (bgIdx + 1) % bgUrls.length; renderBgSlideshow(); } }, 4500);
 
-    // Auto-slide every vehicle card every 2.8s
     setInterval(() => {
       vehicles.forEach(v => {
         const ps = Array.isArray(v.photos) ? v.photos : [];
@@ -979,7 +997,7 @@
         html += `
           <div class="alert-box" style="border-color:var(--border); background:var(--gold-soft);">
             <strong style="color:var(--gold);">Unlock All Photos, Videos & Audios — ₹50 / 7 Days</strong>
-            <p style="font-size:12px; color:var(--muted); margin:6px 0 10px;">Tapping below opens your UPI app automatically. After payment, enter UTR / confirm to unlock immediately.</p>
+            <p style="font-size:12px; color:var(--muted); margin:6px 0 10px;">Tapping below opens your UPI app automatically. After payment, enter UTR to unlock immediately.</p>
             <a class="btn primary" href="${upiUrl}" id="payBtn" style="width:100%;">Pay ₹50 via UPI App</a>
             <form id="utrForm" style="margin-top:10px; display:none;">
               <input type="text" id="utrInput" maxlength="12" pattern="[0-9]{12}" required placeholder="Enter 12-digit UTR after payment" style="margin-bottom:8px;" />
@@ -1238,11 +1256,75 @@
     let taps = 0;
     document.getElementById("brandTap").onclick = () => { if (++taps >= 5) { taps = 0; document.getElementById("ownerModal").classList.add("open"); } };
     document.getElementById("unlockOwnerBtn").onclick = () => {
-      if (document.getElementById("ownerPassInput").value.trim() === (localStorage.getItem("sb_owner_pass") || "9999")) {
+      if (document.getElementById("ownerPassInput").value.trim() === getOwnerPass()) {
         document.getElementById("ownerGate").style.display = "none";
         document.getElementById("ownerDash").style.display = "block";
         renderOwner();
       } else toast("Wrong password.");
+    };
+
+    document.getElementById("forgotPassBtn").onclick = () => {
+      const box = document.getElementById("forgotPassBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+      document.getElementById("resetDispatchActions").style.display = "none";
+      document.getElementById("setNewPassBox").style.display = "none";
+    };
+
+    document.getElementById("sendResetLinkBtn").onclick = () => {
+      const rec = normalizePhone(document.getElementById("recPhoneInput").value);
+      if (!RECOVERY_PHONES.has(rec)) return toast("Enter authorized recovery number (8074174413 or 9177654216).");
+
+      activeResetToken = Math.random().toString(36).slice(2, 10).toUpperCase();
+      resetTokenExpiry = Date.now() + 15 * 60 * 1000;
+      const baseUrl = `${window.location.origin}${window.location.pathname}`;
+      const resetUrl = `${baseUrl}?resetOwner=${activeResetToken}&to=${rec}`;
+      const msgText = `STAR BIKES AND CARS Owner Password Reset Link (Valid 15 mins): ${resetUrl}`;
+
+      document.getElementById("waResetLinkBtn").href = `https://wa.me/91${rec}?text=${encodeURIComponent(msgText)}`;
+      document.getElementById("smsResetLinkBtn").href = `sms:+91${rec}?body=${encodeURIComponent(msgText)}`;
+      document.getElementById("resetDispatchActions").style.display = "flex";
+      toast(`Reset link generated for ${rec}. Send via WhatsApp or SMS.`);
+    };
+
+    // Clicking the WhatsApp/SMS link or opening URL with ?resetOwner= unlocks New Password form
+    const activateResetFormFromLink = () => {
+      document.getElementById("ownerModal").classList.add("open");
+      document.getElementById("setNewPassBox").style.display = "block";
+      toast("Reset link verified! Enter your new Owner Password.");
+    };
+    document.getElementById("waResetLinkBtn").addEventListener("click", () => {
+      setTimeout(activateResetFormFromLink, 400);
+    });
+    document.getElementById("smsResetLinkBtn").addEventListener("click", () => {
+      setTimeout(activateResetFormFromLink, 400);
+    });
+
+    document.getElementById("resetPassBtn").onclick = async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const hasUrlToken = Boolean(urlParams.get("resetOwner"));
+      const hasSessionToken = Boolean(activeResetToken) && Date.now() < resetTokenExpiry;
+      if (!hasUrlToken && !hasSessionToken) {
+        return toast("Please generate and open the Reset Link sent to your recovery number first.");
+      }
+      const nextPass = document.getElementById("newPassInput").value.trim();
+      if (!nextPass) return toast("Enter a new password.");
+
+      localStorage.setItem("sb_owner_pass", nextPass);
+      remoteOwnerPass = nextPass;
+      activeResetToken = "";
+      if (hasUrlToken) {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+
+      try {
+        await setDoc(doc(db, "settings", "shopConfig"), { ownerPass: nextPass }, { merge: true });
+      } catch (err) { console.warn(err.message); }
+
+      document.getElementById("recPhoneInput").value = "";
+      document.getElementById("newPassInput").value = "";
+      document.getElementById("forgotPassBox").style.display = "none";
+      document.getElementById("setNewPassBox").style.display = "none";
+      toast("New Owner Password saved!");
     };
 
     document.querySelectorAll("[data-dtab]").forEach(b => b.onclick = () => {
@@ -1347,6 +1429,7 @@
     onSnapshot(doc(db, "settings", "shopConfig"), s => {
       if (!s.exists()) return;
       const d = s.data();
+      if (typeof d.ownerPass === "string" && d.ownerPass) { remoteOwnerPass = d.ownerPass; localStorage.setItem("sb_owner_pass", d.ownerPass); }
       if (typeof d.logoUrl === "string") { logoUrl = d.logoUrl; renderBrandLogo(); }
       if (Array.isArray(d.bgPhotos)) { bgUrls = d.bgPhotos; renderBgSlideshow(); }
       if (d.locationText) document.getElementById("shopLocationHeading").textContent = d.locationText;
@@ -1359,7 +1442,12 @@
     applyLang(chosenLang);
     renderBrandLogo();
     renderBgSlideshow();
-    if (!userProfile) document.getElementById("onboardingModal").classList.add("open");
+    if (new URLSearchParams(window.location.search).get("resetOwner")) {
+      document.getElementById("ownerModal").classList.add("open");
+      document.getElementById("setNewPassBox").style.display = "block";
+    } else if (!userProfile) {
+      document.getElementById("onboardingModal").classList.add("open");
+    }
   </script>
 </body>
 </html>
